@@ -41,7 +41,9 @@ You need:
 
 3. Prepare the phone trunk in the [Twilio console](https://console.twilio.com/):
 
-   1. Buy a phone number. It becomes the caller ID.
+   1. Choose the caller ID: a number you buy from Twilio, or your own phone
+      number added under **Verified Caller IDs**. The number you signed up
+      with is verified already.
    2. Create an Elastic SIP trunk.
    3. On the trunk's **Termination** tab, set a termination SIP URI such as
       `my-trunk.pstn.twilio.com`.
@@ -119,7 +121,7 @@ to the caller.
 | `LIVEKIT_API_SECRET` | Yes | LiveKit API secret. |
 | `SIP_OUTBOUND_TRUNK_ID` | Yes | The LiveKit outbound trunk to dial through. |
 | `SIP_PROVIDER_ADDRESS` | For `setup-trunk` | The provider's termination address. |
-| `SIP_CALLER_NUMBER` | For `setup-trunk` | Your number at the provider, in E.164 form. |
+| `SIP_CALLER_NUMBER` | For `setup-trunk` | The caller ID: a number you own or have verified at the provider, in E.164 form. |
 | `SIP_AUTH_USERNAME` | For `setup-trunk` | Credential list username. |
 | `SIP_AUTH_PASSWORD` | For `setup-trunk` | Credential list password. |
 | `STT_MODEL` | No | Speech-to-text model. Default: `deepgram/nova-3`. |
