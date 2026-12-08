@@ -13,3 +13,6 @@ dist/
 # Local scratch output from test calls (final calls live in calls/)
 scratch/
 .DS_Store
+
+# Worker output from the last run
+worker.log

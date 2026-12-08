@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import dataclasses
 import datetime
 import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
-from .scenarios import Scenario
+from livekit.agents import inference, llm
+
+from .scenarios import Scenario, get_scenario
 
 
 class ReviewError(RuntimeError):
@@ -177,3 +181,54 @@ def render_review_report(reviews: list[CallReview]) -> str:
         outcome = f"{count} finding{'s' if count != 1 else ''}" if count else "no issues found"
         lines.append(f"- `{review.call}` ({review.title}): {outcome}")
     return "\n".join(lines) + "\n"
+
+
+async def ask_reviewer(model: str, prompt: str) -> str:
+    """Send one prompt to a LiveKit Inference LLM and return its full reply."""
+    reviewer = inference.LLM(model)
+    chat = llm.ChatContext.empty()
+    chat.add_message(role="user", content=prompt)
+    reply: list[str] = []
+    try:
+        async with reviewer.chat(chat_ctx=chat) as stream:
+            async for chunk in stream:
+                if chunk.delta and chunk.delta.content:
+                    reply.append(chunk.delta.content)
+    finally:
+        await reviewer.aclose()
+    return "".join(reply)
+
+
+async def review_calls(out_dir: Path, model: str) -> Path:
+    """Review every saved call in ``out_dir`` and write REVIEW.md there.
+
+    Each call's findings, and the facts the agent stated, are also saved next to
+    its transcript as review.json.
+    """
+    reviews = []
+    for call_dir in sorted(path for path in out_dir.iterdir() if path.is_dir()):
+        transcript_file = call_dir / "transcript.txt"
+        if not transcript_file.exists():
+            continue  # the call failed; there is nothing to review
+        summary = json.loads((call_dir / "call.json").read_text(encoding="utf-8"))
+        scenario = get_scenario(summary["scenario"])
+
+        print(f"Reviewing {call_dir.name}...")
+        prompt = build_review_prompt(
+            scenario,
+            transcript_file.read_text(encoding="utf-8"),
+            datetime.datetime.fromisoformat(summary["called_at"]).date(),
+        )
+        findings, facts = parse_review(await ask_reviewer(model, prompt))
+        (call_dir / "review.json").write_text(
+            json.dumps(
+                {"findings": [dataclasses.asdict(f) for f in findings], "facts": facts}, indent=2
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        reviews.append(CallReview(call=call_dir.name, title=scenario.title, findings=findings))
+
+    report = out_dir / "REVIEW.md"
+    report.write_text(render_review_report(reviews), encoding="utf-8")
+    return report
