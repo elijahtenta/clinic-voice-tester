@@ -146,6 +146,10 @@ def parse_review(reply: str) -> tuple[list[Finding], list[str]]:
     return findings, facts
 
 
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
 def render_review_report(reviews: list[CallReview]) -> str:
     """Render every call's findings as one Markdown report, most severe first."""
     ranked = sorted(
@@ -156,7 +160,8 @@ def render_review_report(reviews: list[CallReview]) -> str:
     lines = [
         "# Call review (auto-generated draft)",
         "",
-        f"{len(reviews)} calls reviewed, {len(ranked)} findings. An LLM produced these from the "
+        f"{_count(len(reviews), 'call')} reviewed, {_count(len(ranked), 'finding')}. "
+        "An LLM produced these from the "
         "transcripts; each one should be checked against the recording before it goes into "
         "the bug report.",
         "",
@@ -177,8 +182,7 @@ def render_review_report(reviews: list[CallReview]) -> str:
 
     lines += ["## Calls reviewed", ""]
     for review in reviews:
-        count = len(review.findings)
-        outcome = f"{count} finding{'s' if count != 1 else ''}" if count else "no issues found"
+        outcome = _count(len(review.findings), "finding") if review.findings else "no issues found"
         lines.append(f"- `{review.call}` ({review.title}): {outcome}")
     return "\n".join(lines) + "\n"
 

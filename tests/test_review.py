@@ -156,3 +156,11 @@ def test_a_call_with_no_findings_is_still_shown_as_reviewed():
 
     assert "04-clean" in report
     assert "no issues found" in report.lower()
+
+
+def test_the_report_counts_one_call_and_one_finding_in_the_singular():
+    reviews = [CallReview(call="01-refill", title="Refill", findings=[finding("Books on Sunday", "high")])]
+
+    report = render_review_report(reviews)
+
+    assert "1 call reviewed, 1 finding." in report

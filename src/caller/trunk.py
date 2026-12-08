@@ -16,7 +16,7 @@ async def create_outbound_trunk() -> str:
         raise RuntimeError(f"Missing environment variables: {', '.join(missing)}.")
 
     async with api.LiveKitAPI() as livekit:
-        trunk = await livekit.sip.create_sip_outbound_trunk(
+        trunk = await livekit.sip.create_outbound_trunk(
             api.CreateSIPOutboundTrunkRequest(
                 trunk=api.SIPOutboundTrunkInfo(
                     name="Clinic voice tester",
