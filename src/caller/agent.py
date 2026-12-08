@@ -182,12 +182,13 @@ class PatientCaller(Agent):
     async def end_call(self, ctx: RunContext, parting_words: str) -> None:
         """Say goodbye and hang up the phone.
 
-        Use this when you have what you called for, when the agent clearly cannot
-        help any further, or when the agent has said goodbye.
+        Use this only when the conversation is finished: you have covered what you
+        called about, or the agent clearly cannot help any further. Never use it
+        while the agent is checking something or waiting for your answer.
 
         Args:
-            parting_words: The short goodbye to say before hanging up, for example
-                "Great, thanks so much. Bye!"
+            parting_words: The short thank-you and goodbye to say before hanging up,
+                in your own words.
         """
         if self._ending:
             return

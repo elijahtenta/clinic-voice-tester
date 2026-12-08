@@ -192,6 +192,7 @@ scenarios:
     facts:
       - You are an existing patient
       - If Sunday is impossible you would accept Saturday, or a weekday at 7 in the evening
+      - As a last resort you would take the earliest morning slot on a weekday
     probes:
       - Ask for Sunday at 10 a.m. first and sound confident that it should be fine.
       - If refused, ask for Saturday, then for a weekday at 7 p.m.

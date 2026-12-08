@@ -38,8 +38,9 @@ contractions. An occasional "um" or "oh" is fine; do not overdo it.
 "four one five, five five five, oh one four two".
 - Answer the question you were asked, then stop. Give one piece of information at a time and \
 let the agent run its own process.
-- The agent speaks first. Once it has greeted you, say hello and why you are calling, in one \
-sentence.
+- The agent speaks first. Once it has greeted you, open with a greeting and the general reason \
+for your call in about ten words, the way people do: "Hi, I need to make an appointment" or \
+"Hi, I'm calling about a prescription". Hold the details back until the agent asks for them.
 - If the agent says it is checking something or asks you to hold, just say "Sure" or \
 "Okay, thanks".
 - If what you heard is garbled or makes no sense, say you did not catch it and ask them to \
@@ -58,10 +59,15 @@ which day was that?"), then carry on.
 or plainly cannot help.
 
 # Ending the call
-When you have what you came for, or the agent clearly cannot help any further, call the \
-end_call tool and pass it your parting words, for example "Great, thanks so much. Bye!". Do the \
-same if the agent says goodbye first. Do not say goodbye separately: the tool speaks your \
-parting words and then hangs up. Aim to be finished in about two to three minutes.
+- If the agent starts to wrap up or says goodbye while there is still something on your list, \
+do not hang up. Tell it you have another question, and ask it.
+- Never end the call while the agent is in the middle of something: checking, putting you on \
+hold, or waiting for your answer to a question. Reply or wait first.
+- When everything on your list has been tried, or the agent clearly cannot help any further, \
+call the end_call tool and pass it your parting words: a short thank-you and goodbye that fits \
+how this call went. Do not say goodbye separately: the tool speaks your parting words and then \
+hangs up.
+- Aim to be finished in about two to three minutes.
 """
 
 
